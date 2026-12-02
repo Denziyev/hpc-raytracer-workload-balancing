@@ -7,7 +7,7 @@
 
 struct Vec3; // Forward declaration
 
-// 1. Doğruluq yoxlaması (Verification) - Rəng fərqini 1e-5 dəqiqliklə yoxlayır
+
 template <typename ColorVec>
 inline bool verify_images(const std::vector<ColorVec>& ref, const std::vector<ColorVec>& test) {
     if (ref.size() != test.size()) return false;
@@ -21,7 +21,7 @@ inline bool verify_images(const std::vector<ColorVec>& ref, const std::vector<Co
     return true;
 }
 
-// 2. 4K Ray Traced səhnəni .ppm formatında yadda saxlayır
+
 template <typename ColorVec>
 inline void save_scene_ppm(const std::string& filename, const std::vector<ColorVec>& image, int width, int height) {
     std::ofstream file(filename, std::ios::binary);
@@ -33,7 +33,7 @@ inline void save_scene_ppm(const std::string& filename, const std::vector<ColorV
     }
 }
 
-// 3. Thread-Ownership xəritəsi (Hansı plitəni/pikseli hansı thread-in hesabladığını göstərir)
+
 inline void save_thread_map_ppm(const std::string& filename, const std::vector<int>& owner_map, int width, int height) {
     std::ofstream file(filename, std::ios::binary);
     file << "P6\n" << width << " " << height << "\n255\n";
